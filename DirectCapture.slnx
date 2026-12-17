@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DirectCapture.Test/DirectCapture.Test.csproj" />
+    <Project Path="src/DirectCapture/DirectCapture.csproj" />
+  </Folder>
+</Solution>
