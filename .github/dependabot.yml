@@ -6,9 +6,15 @@
 version: 2
 updates:
   - package-ecosystem: "nuget" # See documentation for possible values
-    directory: "/src/DirectCapture" # Location of package manifests
+    directories: # Location of package manifests
+      - "/src/DirectCapture"
+      - "/src/DirectCapture.Test"
     # 月初1日の日本時間1:00
     schedule:
       interval: "monthly"
       time: "01:00"
       timezone: "Asia/Tokyo"
+    ignore:
+      # Stay on the .NET 10 (LTS) servicing line; do not move to .NET 11 packages.
+      - dependency-name: "System.Drawing.Common"
+        update-types: ["version-update:semver-major"]
