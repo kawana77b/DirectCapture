@@ -24,10 +24,10 @@ jobs:
           dotnet-version: 10.0.x
 
       - name: Restore dependencies
-        run: dotnet restore
+        run: dotnet restore DirectCapture.slnx
 
       - name: Build Program
-        run: dotnet build --no-restore -c Release
+        run: dotnet build DirectCapture.slnx --no-restore -c Release
 
       - name: Create Nuget Package
         run: dotnet pack src/DirectCapture/DirectCapture.csproj -c Release --output nupkgs
